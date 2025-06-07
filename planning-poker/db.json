@@ -1,0 +1,32 @@
+{
+  "rooms": [
+    {
+      "id": 1,
+      "name": "Room 1",
+      "unit": "tshirt",
+      "players": [
+        {
+          "id": 1,
+          "name": "Player 1",
+          "vote": null
+        },
+        {
+          "id": 2,
+          "name": "Player 2",
+          "vote": null
+        }
+      ],
+      "votes": []
+    }
+  ],
+  "players": [
+    {
+      "id": 1,
+      "name": "Player 1"
+    },
+    {
+      "id": 2,
+      "name": "Player 2"
+    }
+  ]
+}
