@@ -9,6 +9,7 @@ export interface Room {
     name: string;
     unit: 'tshirt' | 'fibonacci';
     players: Player[];
+    votes: Vote[];
 }
 
 export interface Vote {

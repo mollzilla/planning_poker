@@ -3,15 +3,16 @@ import { Player, Room, Vote } from '../../types';
 
 export const gameApi = createApi({
   reducerPath: 'gameApi',
-  baseQuery: fetchBaseQuery({ baseUrl: '/' }),
+  baseQuery: fetchBaseQuery({ baseUrl: 'http://localhost:3001' }),
+  tagTypes: ['Room', 'Players'],
   endpoints: (builder) => ({
     getRoom: builder.query<Room, string>({
-      query: (roomName) => `rooms/${roomName}`,
-      pollingInterval: 600,
+      query: (roomId) => `rooms/${roomId}`,
+      providesTags: ['Room'],
     }),
     getPlayers: builder.query<Player[], string>({
-      query: (roomName) => `rooms/${roomName}/players`,
-      pollingInterval: 1000,
+      query: (roomId) => `rooms/${roomId}/players`,
+      providesTags: ['Players'],
     }),
     submitVote: builder.mutation<Vote, { roomName: string; vote: Vote }>({
       query: ({ roomName, vote }) => ({
@@ -19,6 +20,7 @@ export const gameApi = createApi({
         method: 'POST',
         body: vote,
       }),
+      invalidatesTags: ['Room'],
     }),
     createRoom: builder.mutation<Room, Partial<Room>>({
       query: (newRoom) => ({
@@ -26,6 +28,7 @@ export const gameApi = createApi({
         method: 'POST',
         body: newRoom,
       }),
+      invalidatesTags: ['Room'],
     }),
   }),
 });
